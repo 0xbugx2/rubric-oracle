@@ -55,6 +55,15 @@ Equivalence requires **exact** agreement on all decision fields:
 | `score_bucket_bps` | exact | Stored score must be a committee value, not a leader value |
 | per-criterion `scores` vector | exact | The stored vector must be the agreed one |
 | `confidence` | ±20 tolerance | Soft signal only |
+
+
+## Deployment (v0.4)
+
+Equivalence now compares `score_bps` exactly; the stored `score_bps` is recomputed deterministically from the agreed per-criterion marks and rubric weights, and `score_bucket_bps` is derived from that recomputed score.
+
+- Contract: `rubric_oracle.py`
+- Deployed on Bradbury Testnet at: `0x2F7196Cd35Cfe7985A211274daf872ce1931Dc55`
+- Explorer: https://scan.bradbury.genlayer.com/address/0x2F7196Cd35Cfe7985A211274daf872ce1931Dc55
 | `rationale` | never compared | Wording differs between LLMs |
 
 Exactness is workable because criterion scores live on the coarse
@@ -115,4 +124,5 @@ pytest tests/ -v
   PASS/FAIL scoring, score snapping, insufficient-evidence handling.
 - `tests/test_pure_logic.py` — deterministic helpers and the equivalence
   predicate, including disagreement cases direct-mode mocks cannot
-  express.
+
+
