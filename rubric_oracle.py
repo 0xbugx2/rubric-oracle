@@ -272,6 +272,8 @@ def _evaluation_equivalent(leader, mine) -> bool:
     try:
         if int(leader["score_bucket_bps"]) != int(mine["score_bucket_bps"]):
             return False
+        if int(leader["score_bps"]) != int(mine["score_bps"]):
+            return False
         if [int(s) for s in leader["scores"]] != [int(s) for s in mine["scores"]]:
             return False
         conf_diff = abs(int(leader["confidence"]) - int(mine["confidence"]))
@@ -538,8 +540,8 @@ class RubricOracle(gl.Contract):
             evaluation.scores_json = "[]"
         else:
             evaluation.status = "SCORED"
-            evaluation.score_bps = u256(result["score_bps"])
-            evaluation.score_bucket_bps = u256(result["score_bucket_bps"])
+            evaluation.score_bps = u256(_weighted_score_bps(criteria, [int(s) for s in result["scores"]]))
+            evaluation.score_bucket_bps = u256(_canonical_bucket(int(evaluation.score_bps)))
             evaluation.scores_json = json.dumps(result["scores"])
         self.evaluations[evaluation_id] = evaluation
 
